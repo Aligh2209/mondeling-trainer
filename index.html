@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mondeling-trainer havo</title>
+<meta name="description" content="Oefen de 9 mondelingen van het staatsexamen havo 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+/* Eén kolom, kaarten per vak; kleur per vak als accent. */
+:root{
+  --bg:#f2f5f4; --card:#fff; --ink:#15211e; --muted:#58706a; --line:#d5e0dc;
+  --accent:#0f7a63; --accent-soft:#dff1ec; --goed:#1d7a3a; --twijfel:#a86a00; --fout:#b5361f;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --ar:"Noto Naskh Arabic","Segoe UI",serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1513; --card:#16201d; --ink:#e4eeeb; --muted:#93aaa3; --line:#283632;
+  --accent:#4cc7a6; --accent-soft:#16332b; --goed:#5fcf7f; --twijfel:#e8b54a; --fout:#f08a70; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
+  padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
+#app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:1.9rem} h2{font-size:1.3rem} h3{font-size:1.08rem}
+p{margin:0}
+a{color:var(--accent)}
+[dir=rtl]{font-family:var(--ar);font-size:1.12em;display:block;text-align:right}
+.eyebrow{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kop{display:flex;flex-direction:column;gap:6px}
+.vktitel{color:var(--vk,var(--ink))}
+.lead{color:var(--muted)}
+.klein{font-size:.85rem;color:var(--muted)}
+.let{background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:.92rem}
+section{display:flex;flex-direction:column;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.82rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.vakkaart{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--vk);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;text-decoration:none;color:var(--ink)}
+.vakkaart:hover{border-color:var(--vk)}
+.vnaam{font-family:var(--display);font-weight:700;font-size:1.08rem}
+.vmeta{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;display:block}
+.pbar i{display:block;height:100%;background:var(--vk,var(--accent))}
+.kaart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.kaart ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.lijst{display:flex;flex-direction:column;gap:10px}
+.odkop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tag{font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.rij{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.knop{font:inherit;font-weight:600;font-size:.95rem;padding:10px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--card);cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.knop.licht{background:transparent;color:var(--accent)}
+.knop.groot{font-size:1.05rem;padding:14px 18px}
+.knop.goed{background:var(--goed);border-color:var(--goed)}
+.knop.twijfel{background:var(--twijfel);border-color:var(--twijfel)}
+.knop.fout{background:var(--fout);border-color:var(--fout)}
+.knop:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.terug{font-size:.92rem;text-decoration:none}
+.vraagkaart,.sim{gap:14px}
+.vraag{font-size:1.25rem;font-weight:600;line-height:1.4}
+.hint{background:var(--accent-soft);border-radius:10px;padding:12px 14px}
+.beoordeel{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.simkop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.timer{font-family:var(--display);font-size:2.2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.timer.bijna{color:var(--twijfel)} .timer.om{color:var(--fout);font-size:1.4rem}
+.fasen{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;counter-reset:f}
+.fasen li{font-size:.82rem;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.fasen li span{opacity:.7}
+.fasen li.nu{border-color:var(--accent);color:var(--accent);font-weight:600}
+.fasen li.klaar{text-decoration:line-through}
+.boeken{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+input,textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:100%}
+input[type=number]{width:90px}
+@media (max-width:480px){.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:1.25rem}h1{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
