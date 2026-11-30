@@ -92,6 +92,11 @@ function home() {
     <div class="stat"><b>9</b><span>mondelingen</span></div>
     <div class="stat"><b>${totSims}</b><span>proefmondelingen gedaan</span></div>
   </div>
+  <a class="kaart examenlink" href="#examens">
+    <span class="eyebrow">12 mei – 1 juni · 12 schriftelijke examens</span>
+    <h3>Schriftelijke examens</h3>
+    <span>Rooster, wat er getoetst wordt, quizzen (drogredenen, signaalwoorden, tijdvakken), begrippen, rekentrainer, schrijftrainer en je scores op oude examens.</span>
+  </a>
   <section>
     <h2>Kies een mondeling</h2>
     <div class="grid">${VAKKEN.map((v) => {
@@ -285,6 +290,7 @@ function route() {
   app.oninput = null;
   const h = location.hash.slice(1);
   let m;
+  if (typeof examRoute === "function" && examRoute(h)) { window.scrollTo(0, 0); return; }
   if ((m = h.match(/^vak-(\w+)$/))) vakView(m[1]);
   else if ((m = h.match(/^oefen-(\w+)-(\w+)$/))) oefenView(m[1], m[2]);
   else if ((m = h.match(/^sim-(\w+)$/))) simView(m[1]);

@@ -18,6 +18,7 @@
   --bg:#0e1513; --card:#16201d; --ink:#e4eeeb; --muted:#93aaa3; --line:#283632;
   --accent:#4cc7a6; --accent-soft:#16332b; --goed:#5fcf7f; --twijfel:#e8b54a; --fout:#f08a70; color-scheme:dark}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
   padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
 #app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
@@ -73,6 +74,25 @@ section{display:flex;flex-direction:column;gap:12px}
 .boeken{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 input,textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:100%}
 input[type=number]{width:90px}
+.examenlink{text-decoration:none;color:var(--ink);border-left:5px solid var(--accent)}
+.examenlink:hover{border-color:var(--accent)}
+.examrij{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.examrij:hover{border-color:var(--accent)}
+.examrij small{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.datum{font-weight:600;font-variant-numeric:tabular-nums}
+.exnaam{font-weight:600;min-width:0}
+.dagen{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.knop.links{text-align:left}
+.opties{display:grid;gap:8px}
+.optie{font:inherit;text-align:left;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.optie:hover{border-color:var(--accent)}
+.optie.ok{background:var(--goed);border-color:var(--goed);color:var(--card)}
+.optie.nee{background:var(--fout);border-color:var(--fout);color:var(--card)}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent)}
+select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+form.kaart label{font-size:.88rem;color:var(--muted)}
+@media (max-width:480px){.examrij{grid-template-columns:86px 1fr}.dagen{display:none}}
 @media (max-width:480px){.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:1.25rem}h1{font-size:1.6rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -80,6 +100,7 @@ input[type=number]{width:90px}
 <body>
 <main id="app"></main>
 <script src="data.js"></script>
+<script src="exams.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
