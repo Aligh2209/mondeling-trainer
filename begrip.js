@@ -43,6 +43,7 @@ const GIDSLINK = {
   "mal.c1": "gids-mal-structuur", "mal.c2": "gids-mal-begins", "mal.rest": "gids-mal-pluri",
   "fil.casus": "gids-fil-ethiek", "fil.domeinen": "gids-fil-antro",
   "ak.casus": "gids-ak-kaart", "ak.overig": "gids-ak",
+  "pws.presentatie": "gids-pws-poster", "pws.vragen": "gids-pws-beoord",
 };
 
 // Kies welke formulering je krijgt: soms de originele, soms een variant

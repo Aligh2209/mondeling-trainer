@@ -189,7 +189,7 @@ ges: {
           "1813: Nederland werd een gecentraliseerde eenheidsstaat en constitutionele monarchie onder Willem I. Hij wilde eigenlijk absoluut regeren en kon ministers naar eigen inzicht benoemen en ontslaan; liberalen waren tegen.",
           "1848: Thorbecke schreef de nieuwe grondwet: begin van het parlementaire stelsel. Directe verkiezingen; ministers verantwoordelijk aan het parlement in plaats van aan de koning.",
           "Toch nog geen volledige democratie: censuskiesrecht (alleen mannen die genoeg belasting betaalden; in 1850 ±10% van de volwassen mannen). 1887: kiesrecht ook op grond van 'kenteekenen van geschiktheid en maatschappelijke welstand'; rond 1900 ongeveer de helft van de mannen.",
-          "1917 (Pacificatie): algemeen kiesrecht voor mannen vanaf 25 jaar; vrouwen alleen passief kiesrecht. Evenredige vertegenwoordiging in plaats van districten. 1919: actief kiesrecht voor vrouwen. Vanaf dan een volwaardige parlementaire democratie."],
+          "1917 (Pacificatie): algemeen kiesrecht voor mannen vanaf 25 jaar; vrouwen alleen passief kiesrecht. Evenredige vertegenwoordiging in plaats van het districtenstelsel. 1919: actief kiesrecht voor vrouwen. Vanaf dan een volwaardige parlementaire democratie."],
       b: [["Patriotten", "Burgers die eind 18e eeuw met verlichte ideeën meer invloed eisten."], ["Constitutionele monarchie", "Koning met macht beperkt door de grondwet."], ["Ministeriële verantwoordelijkheid", "Ministers leggen verantwoording af aan het parlement (1848)."], ["Censuskiesrecht", "Kiesrecht alleen voor wie genoeg belasting betaalt."], ["Actief / passief kiesrecht", "Actief: mogen stemmen. Passief: gekozen mogen worden."]],
       j: [["1781", "Aan het Volk van Nederland"], ["1795", "Bataafse omwenteling"], ["1798", "Staatsregeling"], ["1813", "Eenheidsstaat onder Willem I"], ["1848", "Grondwet Thorbecke"], ["1887", "Uitbreiding kiesrecht"], ["1917", "Algemeen mannenkiesrecht, passief vrouwenkiesrecht"], ["1919", "Actief vrouwenkiesrecht"]],
       q: [["Waarom is 1813 een breuklijn?", "Nederland werd een gecentraliseerde eenheidsstaat en monarchie; Willem I regeerde bijna absoluut, verlichtingsidealen raakten op de achtergrond."], ["Wat is de betekenis van de grondwet van 1848?", "Begin parlementair stelsel: directe verkiezingen, ministeriële verantwoordelijkheid, macht koning kleiner."], ["Beschrijf hoe Nederland tussen 1848 en 1919 een volwaardige democratie werd.", "Censuskiesrecht (10% mannen) → uitbreidingen (1887, ±50% rond 1900) → 1917 algemeen mannenkiesrecht + evenredige vertegenwoordiging → 1919 vrouwenkiesrecht."]], yt: "geschiedenis parlementaire democratie Nederland 1848 1917 Thorbecke" },
@@ -225,7 +225,7 @@ function gidsVoortgang(vak) {
 }
 function gidsOverzicht() {
   stopTimer();
-  const vakken = [["ges", "Geschiedenis"], ["ned", "Nederlands"], ["eng", "Engels"], ["ara", "Arabisch"], ["maw", "Maatschappijwetenschappen"], ["mal", "Maatschappijleer"], ["fil", "Filosofie"], ["ak", "Aardrijkskunde"], ["rek", "Rekenen 3F"]];
+  const vakken = [["ges", "Geschiedenis"], ["ned", "Nederlands"], ["eng", "Engels"], ["ara", "Arabisch"], ["maw", "Maatschappijwetenschappen"], ["mal", "Maatschappijleer"], ["fil", "Filosofie"], ["ak", "Aardrijkskunde"], ["rek", "Rekenen 3F"], ["pws", "Profielwerkstuk"]];
   app.innerHTML = `
   <a class="terug" href="#">← Start</a>
   <header class="kop"><div class="eyebrow">Alles wat er op het examen komt</div><h1>Leergids</h1>
