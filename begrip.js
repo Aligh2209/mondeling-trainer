@@ -48,12 +48,12 @@ const GIDSLINK = {
 
 // Kies welke formulering je krijgt: soms de originele, soms een variant
 function formulering(v) {
-  const u = UITLEG[v];
+  const u = UITLEG[v] || (typeof boekUitleg === "function" ? boekUitleg(v) : null);
   if (!u || !u.varianten || Math.random() < 0.35) return v;
   return u.varianten[Math.floor(Math.random() * u.varianten.length)];
 }
 function waaromHTML(v) {
-  const u = UITLEG[v];
+  const u = UITLEG[v] || (typeof boekUitleg === "function" ? boekUitleg(v) : null);
   if (!u) return "";
   return `<div class="waarom"><div class="modelkop">Waarom is dit het antwoord? (begrijpen, niet stampen)</div><p>${esc(u.waarom)}</p>
     ${u.varianten ? `<div class="modelkop" style="margin-top:8px">Dezelfde vraag kan ook zo gesteld worden</div><ul>${[v].concat(u.varianten).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
