@@ -259,7 +259,7 @@ function gidsOnderwerp(vak, oid) {
   <a class="terug" href="#gids-${vak}">← ${esc(g.naam)}</a>
   <header class="kop"><div class="eyebrow">${esc(o.w)}</div><h1>${esc(o.t)}</h1></header>
   <section class="kaart"><h3>Stap 1 · Lees en begrijp</h3>${o.u.map((p) => `<p>${esc(p)}</p>`).join("")}
-    <p class="klein"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(o.yt)}" target="_blank" rel="noopener">Bekijk uitlegvideo's op YouTube</a></p></section>
+    <p class="klein"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(o.yt)}" target="_blank" rel="noopener">Bekijk uitlegvideo's op YouTube</a></p>${o.bronnen ? `<div><div class="modelkop">Bronnen</div><ul>${o.bronnen.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></div>` : ""}</section>
   ${o.b.length ? `<section class="kaart"><h3>Begrippen en kenmerkende aspecten</h3><div class="tabel"><table><tbody>${o.b.map(([t, u]) => `<tr><td><b>${esc(t)}</b></td><td>${esc(u)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
   ${o.j.length ? `<section class="kaart"><h3>Jaartallen die je moet kennen</h3><div class="tabel"><table><tbody>${o.j.map(([j, e]) => `<tr><td class="t"><b>${esc(j)}</b></td><td>${esc(e)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
   <section class="kaart"><h3>Stap 2 · Boek dicht: wat weet je nog?</h3>

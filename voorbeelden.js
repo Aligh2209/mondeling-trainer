@@ -31,7 +31,7 @@ function hintHTML(v, h) {
   const vb = VOORBEELD[v];
   return `<div class="punten"><div class="modelkop">Antwoordpunten</div><span${dirAttr(h)}>${esc(h)}</span></div>
     ${isAr(v) ? "" : antwoordModelHTML(v)}
-    ${vb ? `<div class="voorbeeld"><div class="modelkop">Voorbeeldantwoord (zo zou je het hardop kunnen zeggen)</div><p>${esc(vb)}</p><p class="klein">Teksten tussen [ ] vul je zelf in met wat in jouw bronnen staat.</p></div>` : ""}`;
+    ${vb ? `<div class="voorbeeld"><div class="modelkop">Voorbeeldantwoord (zo zou je het hardop kunnen zeggen)</div><p>${esc(vb)}</p><p class="klein">Feiten komen uit de bronnen in de leergids Nederlands (onderwerp: achtergrond jeugdzorg). Check vóór juli of er nieuwere cijfers zijn.</p></div>` : ""}`;
 }
 
 // Voorbeeldantwoorden (sleutel = vraagtekst)
@@ -45,13 +45,13 @@ const VOORBEELD = {
   "Welke retorische middelen heb je gebruikt?":
     "\"Ik begon met een retorische vraag: 'Wat zou jij doen als je kind maanden op hulp moet wachten?' Daarnaast gebruikte ik een voorbeeld uit het nieuws, een citaat van een deskundige en herhaling van mijn kernzin. Ook let ik op oogcontact en pauzes.\"",
   "Wat is je sterkste argument? Waarom?":
-    "\"Mijn sterkste argument is dat te lang wachten op hulp de problemen van een kind groter maakt. Dat is sterk omdat het over de gevolgen voor kinderen zelf gaat en omdat deskundigen dat ook zeggen [noem je bron]. Het raakt iedereen, ook mensen die zelf geen ervaring met jeugdzorg hebben.\"",
+    "\"Mijn sterkste argument is dat te lang wachten op hulp de problemen van een kind groter maakt. Dat is sterk omdat het over de gevolgen voor kinderen zelf gaat en omdat de inspecties in 2025 vaststelden dat ongeveer 1.500 kwetsbare jongeren te lang wachten op een jeugdbeschermer of hulp. Het raakt iedereen, ook mensen die zelf geen ervaring met jeugdzorg hebben.\"",
   "Wat zou een tegenstander zeggen? Hoe weerleg je dat?":
-    "\"Een tegenstander zou zeggen: 'Er gaat al veel geld naar de jeugdzorg.' Dat klopt, maar het probleem is niet alleen hoeveel geld, maar ook waar het naartoe gaat: [feit uit je bron, bijv. over regels en papierwerk]. Dus meer geld alleen is niet genoeg; het moet slimmer besteed worden.\"",
+    "\"Een tegenstander zou zeggen: 'Er gaat al veel geld naar de jeugdzorg.' Dat klopt: het kabinet geeft gemeenten vanaf 2026 zelfs 414 miljoen euro per jaar extra. Maar gemeenten hadden in 2023 en 2024 samen al een tekort van bijna 1,5 miljard, en de wachtlijst voor een vaste jeugdbeschermer liep in 2025 nog op van 1.358 naar 1.499 kinderen. Geld alleen lost het dus niet op; er zijn ook genoeg mensen nodig.\"",
   "Welke bronnen heb je gebruikt? Zijn ze betrouwbaar?":
-    "\"Ik heb [noem 2–3 bronnen, bijv. een rapport van een officiële instantie en een nieuwsartikel van de NOS] gebruikt. Ik vind ze betrouwbaar omdat ze deskundig zijn, recent zijn en geen belang hebben bij één bepaalde uitkomst. Een blog van één ouder heb ik alleen als voorbeeld gebruikt, niet als bewijs.\"",
+    "\"Ik heb cijfers van het CBS gebruikt, het rapport van de Inspectie Gezondheidszorg en Jeugd en de Inspectie Justitie en Veiligheid uit februari 2025, en een Kamerbrief van december 2025. Ik vind ze betrouwbaar omdat ze deskundig zijn, recent zijn en geen belang hebben bij één bepaalde uitkomst. Een blog van één ouder heb ik alleen als voorbeeld gebruikt, niet als bewijs.\"",
   "Wat is volgens jou de belangrijkste oorzaak van het probleem in je onderwerp?":
-    "\"Volgens mij is de belangrijkste oorzaak het tekort aan jeugdzorgmedewerkers. Daardoor ontstaan wachtlijsten, en hoe langer een kind wacht, hoe zwaarder de hulp later moet zijn. Dat blijkt ook uit [feit uit je bron]. Andere oorzaken, zoals veel regels, maken het erger, maar het personeelstekort is de kern.\"",
+    "\"Volgens mij is de belangrijkste oorzaak het tekort aan jeugdzorgmedewerkers. Daardoor ontstaan wachtlijsten, en hoe langer een kind wacht, hoe zwaarder de hulp later moet zijn. Dat blijkt ook uit de inspecties: bij twee instellingen die het konden meten, begon de hulp gemiddeld pas na zes maanden. En 84% van de gemeenten noemt de hoge werkdruk een belangrijk probleem. Andere oorzaken, zoals veel regels, maken het erger, maar het personeelstekort is de kern.\"",
   "Welke oplossing stel je voor, en wat zijn de nadelen daarvan?":
     "\"Ik stel voor om het werk in de jeugdzorg aantrekkelijker te maken, met betere salarissen en minder papierwerk, zodat er meer mensen gaan werken. Een nadeel is dat het geld kost en dat het tijd duurt voordat nieuwe mensen opgeleid zijn. Toch vind ik het de moeite waard, want snelle hulp voorkomt duurdere problemen later.\"",
 };
