@@ -173,7 +173,7 @@ function oefenView(vid, oid) {
     <div class="eyebrow" id="teller"></div>
     <p class="vraag" id="vraag"></p>
     <button class="knop licht" id="toon">Toon antwoordpunten</button>
-    <p class="hint" id="hint" hidden></p>
+    <div class="hint" id="hint" hidden></div>
     <div class="beoordeel" id="beoordeel">
       <span class="klein">Wist je het?</span>
       <button class="knop goed" data-w="g">Ja</button>
@@ -186,7 +186,7 @@ function oefenView(vid, oid) {
     q = kies(lijst, gehad); gehad.add(q.key); n++;
     $("#teller").textContent = `Vraag ${n} · ${lijst.length} vragen in dit onderdeel`;
     $("#vraag").innerHTML = `<span${dirAttr(q.v)}>${esc(q.v)}</span>`;
-    $("#hint").innerHTML = `<span${dirAttr(q.h)}>${esc(q.h)}</span>`; $("#hint").hidden = true;
+    $("#hint").innerHTML = hintHTML(q.v, q.h); $("#hint").hidden = true;
     if (gehad.size >= lijst.length) gehad.clear();
   };
   $("#toon").onclick = () => { $("#hint").hidden = false; };
@@ -212,7 +212,7 @@ function simView(vid) {
     <div id="vraagblok" hidden>
       <p class="vraag" id="vraag"></p>
       <button class="knop licht" id="toon">Toon antwoordpunten</button>
-      <p class="hint" id="hint" hidden></p>
+      <div class="hint" id="hint" hidden></div>
       <div class="beoordeel" id="beoordeel">
         <span class="klein">Wist je het?</span>
         <button class="knop goed" data-w="g">Ja</button>
@@ -225,7 +225,7 @@ function simView(vid) {
   const toonVraag = () => {
     q = kies(lijst, gehad); gehad.add(q.key);
     $("#vraag").innerHTML = `<span${dirAttr(q.v)}>${esc(q.v)}</span>`;
-    $("#hint").innerHTML = `<span${dirAttr(q.h)}>${esc(q.h)}</span>`; $("#hint").hidden = true;
+    $("#hint").innerHTML = hintHTML(q.v, q.h); $("#hint").hidden = true;
   };
   const naarFase = (i) => {
     fi = i;

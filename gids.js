@@ -267,7 +267,7 @@ function gidsOnderwerp(vak, oid) {
     <label for="notitie" class="klein">Jouw aantekeningen (worden bewaard)</label>
     <textarea id="notitie" rows="6">${esc(state.gidsNotities[key] || "")}</textarea></section>
   <section class="kaart"><h3>Stap 3 · Toets jezelf</h3><div class="lijst">
-    ${o.q.map(([v, h], i) => `<div><p><b>${i + 1}. ${esc(v)}</b></p><details><summary class="klein" style="display:inline;padding:0">Toon antwoordpunten</summary><p class="hint" style="margin-top:6px">${esc(h)}</p></details></div>`).join("")}
+    ${o.q.map(([v, h], i) => `<div><p><b>${i + 1}. ${esc(v)}</b></p><details><summary class="klein" style="display:inline;padding:0">Toon antwoordpunten</summary><div class="hint" style="margin-top:6px">${hintHTML(v, h)}</div></details></div>`).join("")}
   </div></section>
   <label class="check kaart" for="beheerst"><input type="checkbox" id="beheerst" ${state.gids[key] ? "checked" : ""}> <span><b>Ik beheers dit onderwerp.</b> Ik kan het uitleggen zonder boek en alle vragen beantwoorden.</span></label>`;
   $("#notitie").oninput = (e) => { state.gidsNotities[key] = e.target.value; save(); };
