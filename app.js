@@ -169,6 +169,7 @@ function oefenView(vid, oid) {
   app.innerHTML = `
   <a class="terug" href="#vak-${v.id}">← ${esc(v.naam)}</a>
   <header class="kop" style="--vk:${v.kleur}"><div class="eyebrow">${esc(v.naam)} &middot; vragen oefenen</div><h1>${esc(od.naam)}</h1></header>
+  ${GIDSLINK[v.id + "." + od.id] ? `<a class="knop licht" href="#${GIDSLINK[v.id + "." + od.id]}">Snap je het niet? Lees eerst de uitleg in de leergids</a>` : ""}
   <div class="kaart vraagkaart">
     <div class="eyebrow" id="teller"></div>
     <p class="vraag" id="vraag"></p>
@@ -185,7 +186,7 @@ function oefenView(vid, oid) {
   const volgende = () => {
     q = kies(lijst, gehad); gehad.add(q.key); n++;
     $("#teller").textContent = `Vraag ${n} · ${lijst.length} vragen in dit onderdeel`;
-    $("#vraag").innerHTML = `<span${dirAttr(q.v)}>${esc(q.v)}</span>`;
+    const fv = formulering(q.v); $("#vraag").innerHTML = `<span${dirAttr(fv)}>${esc(fv)}</span>`;
     $("#hint").innerHTML = hintHTML(q.v, q.h); $("#hint").hidden = true;
     if (gehad.size >= lijst.length) gehad.clear();
   };
@@ -224,7 +225,7 @@ function simView(vid) {
   </div>`;
   const toonVraag = () => {
     q = kies(lijst, gehad); gehad.add(q.key);
-    $("#vraag").innerHTML = `<span${dirAttr(q.v)}>${esc(q.v)}</span>`;
+    const fv = formulering(q.v); $("#vraag").innerHTML = `<span${dirAttr(fv)}>${esc(fv)}</span>`;
     $("#hint").innerHTML = hintHTML(q.v, q.h); $("#hint").hidden = true;
   };
   const naarFase = (i) => {

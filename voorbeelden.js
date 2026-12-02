@@ -29,7 +29,7 @@ function antwoordModelHTML(vraag) {
 // Volledige uitleg onder een vraag: antwoordpunten + schema + eventueel voorbeeldantwoord
 function hintHTML(v, h) {
   const vb = VOORBEELD[v];
-  return `<div class="punten"><div class="modelkop">Antwoordpunten</div><span${dirAttr(h)}>${esc(h)}</span></div>
+  return `${typeof waaromHTML === "function" ? waaromHTML(v) : ""}<div class="punten"><div class="modelkop">Antwoordpunten</div><span${dirAttr(h)}>${esc(h)}</span></div>
     ${isAr(v) ? "" : antwoordModelHTML(v)}
     ${vb ? `<div class="voorbeeld"><div class="modelkop">Voorbeeldantwoord (zo zou je het hardop kunnen zeggen)</div><p>${esc(vb)}</p><p class="klein">Feiten komen uit de bronnen in de leergids Nederlands (onderwerp: achtergrond jeugdzorg). Check vóór juli of er nieuwere cijfers zijn.</p></div>` : ""}`;
 }
