@@ -37,7 +37,7 @@ const EXAMINFO = {
     "Oefen met oude examens van examenblad.nl."],
   "fil": ["Thema 'Mens, dier en natuur (dierethiek en milieufilosofie)'. Je leert dit uit één van twee boeken: Aarde en de mens (Berends & De Groot) of Dier natuur en mens (Til & Boere).",
     "Ook de vaardigheden (begripsanalyse, vooronderstellingen, standpunt) en de belangrijkste opvattingen en begrippen van de andere domeinen horen bij het centraal examen.",
-    "Deze trainer heeft nog geen vragen over het thema zelf: die stof staat in de syllabus en je boek. Oefen hier de vaardigheden; voor de begrippen ethiek, mens en samenleving: zie het mondeling Filosofie."],
+    "Alle 30 eindtermen van het thema staan in de Leergids Filosofie (5 kwesties, per filosoof). Oefen hier de vaardigheden; voor ethiek, mens en samenleving: zie het mondeling Filosofie."],
   "ak": ["Wereld (mondialisering), Aarde (platentektoniek, klimaat, landschapszones), Brazilië, Leefomgeving Nederland (water, steden).",
     "Volgens de DUO-hulpmiddelenlijst neem je de atlas alleen mee naar het mondeling.",
     "Oefen met oude examens van examenblad.nl en Aardrijkskunde Kennisclips."],
