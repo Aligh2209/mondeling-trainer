@@ -92,6 +92,11 @@ function home() {
     <div class="stat"><b>9</b><span>mondelingen</span></div>
     <div class="stat"><b>${totSims}</b><span>proefmondelingen gedaan</span></div>
   </div>
+  <a class="kaart examenlink" href="#gids">
+    <span class="eyebrow">Begin hier · alle examenstof</span>
+    <h3>Leergids</h3>
+    <span>Per vak alles wat er op het examen komt, uit de officiële syllabus 2027 en de DUO-vakinformatie: uitleg, begrippen, jaartallen en toetsvragen.</span>
+  </a>
   <a class="kaart examenlink" href="#examens">
     <span class="eyebrow">12 mei – 1 juni · 12 schriftelijke examens</span>
     <h3>Schriftelijke examens</h3>
@@ -291,6 +296,7 @@ function route() {
   const h = location.hash.slice(1);
   let m;
   if (typeof examRoute === "function" && examRoute(h)) { window.scrollTo(0, 0); return; }
+  if (typeof gidsRoute === "function" && gidsRoute(h)) { window.scrollTo(0, 0); return; }
   if ((m = h.match(/^vak-(\w+)$/))) vakView(m[1]);
   else if ((m = h.match(/^oefen-(\w+)-(\w+)$/))) oefenView(m[1], m[2]);
   else if ((m = h.match(/^sim-(\w+)$/))) simView(m[1]);
