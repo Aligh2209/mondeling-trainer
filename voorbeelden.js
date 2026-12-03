@@ -31,12 +31,13 @@ function hintHTML(v, h) {
   const k = typeof kortVoor === "function" ? kortVoor(v) : "";
   const u = typeof UITLEG !== "undefined" ? (UITLEG[v] || (typeof boekUitleg === "function" ? boekUitleg(v) : null)) : null;
   const vb = VOORBEELD[v];
+  const arb = typeof arHTML === "function" ? arHTML(v) : "";
   const meer = [];
   if (u && u.waarom) meer.push(`<details class="meer"><summary>Snap je het nog niet? Meer uitleg</summary><p>${esc(u.waarom)}</p></details>`);
   if (!isAr(v)) meer.push(`<details class="meer"><summary>Zo bouw je je antwoord op</summary>${antwoordModelHTML(v)}</details>`);
-  if (vb) meer.push(`<details class="meer"><summary>Voorbeeldantwoord</summary><p>${esc(vb)}</p></details>`);
+  if (vb && !arb) meer.push(`<details class="meer"><summary>Voorbeeldantwoord</summary><p>${esc(vb)}</p></details>`);
   if (u && u.varianten) meer.push(`<details class="meer"><summary>Dezelfde vraag anders gesteld</summary><ul>${[v].concat(u.varianten).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`);
-  return `${k ? `<div class="kort"><b>Kort:</b> ${esc(k)}</div>` : ""}
+  return `${arb || (k ? `<div class="kort"><b>Kort:</b> ${esc(k)}</div>` : "")}
     <div class="punten"><span${dirAttr(h)}>${esc(h)}</span></div>
     ${meer.join("")}`;
 }
