@@ -28,6 +28,12 @@
 .stap span:last-child{color:var(--muted)}
 .pijl{align-self:center;color:var(--mk);font-weight:700}
 @media (max-width:560px){.pijl{display:none}.stap{flex-basis:45%}}
+.kort{font-size:1.05rem;font-weight:600;background:var(--card);border-radius:8px;padding:8px 10px}
+.kort b{color:var(--accent)}
+details.meer{border-top:1px solid var(--line);padding-top:6px}
+details.meer summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.92rem;list-style:revert}
+details.meer[open] summary{margin-bottom:6px}
+details.meer p,details.meer ul{margin:0}
 .waarom{background:var(--card);border:1px solid var(--line);border-left:4px solid #6b4bb3;border-radius:10px;padding:10px 12px}
 .waarom p,.waarom ul{margin:0}
 .waarom ul{padding-left:20px}
@@ -126,6 +132,7 @@ form.kaart label{font-size:.88rem;color:var(--muted)}
 <script src="gids-pws.js"></script>
 <script src="begrip.js"></script>
 <script src="begrip-ned.js"></script>
+<script src="kort.js"></script>
 <script src="voorbeelden.js"></script>
 <script src="app.js"></script>
 </body>

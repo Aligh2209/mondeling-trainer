@@ -26,12 +26,19 @@ function antwoordModelHTML(vraag) {
   </div>`;
 }
 
-// Volledige uitleg onder een vraag: antwoordpunten + schema + eventueel voorbeeldantwoord
+// Uitleg onder een vraag: kort zichtbaar, de rest inklapbaar
 function hintHTML(v, h) {
+  const k = typeof kortVoor === "function" ? kortVoor(v) : "";
+  const u = typeof UITLEG !== "undefined" ? (UITLEG[v] || (typeof boekUitleg === "function" ? boekUitleg(v) : null)) : null;
   const vb = VOORBEELD[v];
-  return `${typeof waaromHTML === "function" ? waaromHTML(v) : ""}<div class="punten"><div class="modelkop">Antwoordpunten</div><span${dirAttr(h)}>${esc(h)}</span></div>
-    ${isAr(v) ? "" : antwoordModelHTML(v)}
-    ${vb ? `<div class="voorbeeld"><div class="modelkop">Voorbeeldantwoord (zo zou je het hardop kunnen zeggen)</div><p>${esc(vb)}</p><p class="klein">Feiten komen uit de bronnen in de leergids Nederlands (onderwerp: achtergrond jeugdzorg). Check vóór juli of er nieuwere cijfers zijn.</p></div>` : ""}`;
+  const meer = [];
+  if (u && u.waarom) meer.push(`<details class="meer"><summary>Snap je het nog niet? Meer uitleg</summary><p>${esc(u.waarom)}</p></details>`);
+  if (!isAr(v)) meer.push(`<details class="meer"><summary>Zo bouw je je antwoord op</summary>${antwoordModelHTML(v)}</details>`);
+  if (vb) meer.push(`<details class="meer"><summary>Voorbeeldantwoord</summary><p>${esc(vb)}</p></details>`);
+  if (u && u.varianten) meer.push(`<details class="meer"><summary>Dezelfde vraag anders gesteld</summary><ul>${[v].concat(u.varianten).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`);
+  return `${k ? `<div class="kort"><b>Kort:</b> ${esc(k)}</div>` : ""}
+    <div class="punten"><span${dirAttr(h)}>${esc(h)}</span></div>
+    ${meer.join("")}`;
 }
 
 // Voorbeeldantwoorden (sleutel = vraagtekst)
