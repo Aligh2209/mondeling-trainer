@@ -254,6 +254,20 @@ function examensView() {
   }).join("")}</div></section>`;
 }
 
+const DOCNAAM = { opgaven: "Opgaven", "tekstboekje-bijlage": "Tekstboekje / bijlage", correctievoorschrift: "Antwoorden (correctievoorschrift)", uitwerkbijlage: "Uitwerkbijlage", kaart: "Kaartbijlage", antwoordblad: "Antwoordblad", "deel 2": "Deel 2" };
+const DOCVOLG = ["tekstboekje-bijlage", "kaart", "opgaven", "deel 2", "uitwerkbijlage", "antwoordblad", "correctievoorschrift"];
+function echteExamensHTML(e) {
+  const bron = (typeof EXAMLINKS !== "undefined" && EXAMLINKS[e.id]) || (typeof DUOLINKS !== "undefined" && DUOLINKS[e.id]);
+  if (!bron) return "";
+  const rijen = Object.entries(bron).map(([naam, docs]) => `<div class="examrij" style="grid-template-columns:1fr"><span class="exnaam">${esc(naam)}<small>${Object.entries(docs).sort((x, y) => DOCVOLG.indexOf(x[0]) - DOCVOLG.indexOf(y[0])).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(DOCNAAM[k] || k)}</a>`).join(" · ")}</small></span></div>`).join("");
+  return `<section class="kaart echt"><h2>Echt oefenexamen maken</h2>
+    <p>Dit zijn de <b>echte examens</b> van vorige jaren, precies zoals je ze in mei krijgt. Werkwijze:</p>
+    <ol><li>Open het <b>tekstboekje/bijlage</b> en de <b>opgaven</b> (liefst uitprinten).</li><li>Start de timer: <b>${e.min} minuten</b>, net als op het echte examen.</li><li>Kijk na met het <b>correctievoorschrift</b>.</li><li>Zet je cijfer bij <a href="#scores">Scores</a>.</li></ol>
+    <div class="simkop"><div class="timer" id="extimer">${e.min}:00</div><button class="knop" id="exstart">Start examentijd</button></div>
+    <div class="lijst">${rijen}</div>
+    <p class="klein">Bron: examenblad.nl (centrale examens) en duo.nl (college-examens). Alles staat ook op je computer in staatsexamen-havo\\13-oude-examens.${e.id === "fil" ? " Let op: alleen 2026 gaat over het thema 'Mens, dier en natuur'; oudere jaren hebben een ander thema (wel goede oefening voor de vraagstijl)." : ""}${e.id === "ned" ? " Let op: vanaf 2024 zitten de nieuwe vraagtypen erin." : ""}</p>
+  </section>`;
+}
 function examView(id) {
   stopTimer();
   const e = ROOSTER.find((x) => x.id === id); if (!e) return examensView();
@@ -262,14 +276,15 @@ function examView(id) {
   <a class="terug" href="#examens">← Alle examens</a>
   <header class="kop"><div class="eyebrow">${new Date(...e.d).toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long" })} · ${e.t} · ${e.min} min</div><h1>${esc(e.vak)}</h1></header>
   <section class="kaart"><h3>Wat wordt getoetst</h3><p>${esc(info[0] || "")}</p><p>${esc(info[1] || "")}</p></section>
-  <section class="kaart"><h3>Aanpak</h3><p>${esc(info[2] || "")}</p>
-    <p class="klein">Oude examens met antwoorden: <a href="https://www.examenblad.nl" target="_blank" rel="noopener">examenblad.nl</a> · DUO-oefenmateriaal: <a href="https://duo.nl/particulier/staatsexamen-vo/oefenexamens.jsp" target="_blank" rel="noopener">duo.nl oefenexamens</a></p></section>
-  <section><h2>Oefenen</h2><div class="lijst">
+  ${echteExamensHTML(e)}
+  ${(e.sets.length || e.rekenen || e.schrijf) ? `<section><h2>Begrippen trainen</h2><p class="klein">Dit is géén echt examen. Hier oefen je losse begrippen, zodat je ze in de examenteksten herkent.</p><div class="lijst">
     ${e.sets.map((s) => `<a class="knop licht links" href="#${QUIZ[s] ? "quiz" : "set"}-${s}">${QUIZ[s] ? "Quiz: " : "Kaarten: "}${esc(setNaam(s))}</a>`).join("")}
     ${e.rekenen ? `<a class="knop licht links" href="#reken">Rekentrainer 3F</a>` : ""}
     ${e.schrijf ? `<a class="knop licht links" href="#schrijf-${e.schrijf}">Schrijftrainer (${e.min} min)</a>` : ""}
-    <a class="knop licht links" href="#scores">Score van een oud examen invullen</a>
-  </div></section>`;
+  </div></section>` : ""}
+  <section class="kaart"><h3>Aanpak</h3><p>${esc(info[2] || "")}</p></section>`;
+  const st = document.getElementById("exstart");
+  if (st) st.onclick = () => { piepInit(); startTimer(e.min * 60, document.getElementById("extimer")); st.textContent = "Opnieuw starten"; };
 }
 
 function quizView(id) {
