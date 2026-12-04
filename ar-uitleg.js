@@ -192,10 +192,10 @@ function arHTML(v) {
   const a = arUitleg(v);
   if (!a) return "";
   return `<div class="aruitleg">
-    <p dir="rtl" lang="ar" class="arvraag">${esc(a.vraag)}</p>
+    <p dir="auto" class="arvraag">${esc(a.vraag)}</p>
     <p dir="rtl" lang="ar">${esc(a.bedoeling)}</p>
-    <div class="vbnl"><span class="modelkop">Voorbeeldantwoord</span><p>${esc(a.nl)}</p></div>
-    <p dir="rtl" lang="ar" class="vbar">${esc(a.ar)}</p>
-    <div class="woorden"><span class="modelkop">Belangrijke woorden</span><ul>${a.woorden.map(([n, r]) => `<li><b>${esc(n)}</b> = <span dir="rtl" lang="ar">${esc(r)}</span></li>`).join("")}</ul></div>
+    <div class="vbnl"><span class="modelkop">Voorbeeldantwoord</span><p dir="auto">${esc(a.nl)}</p></div>
+    <p dir="auto" class="vbar">${esc(a.ar)}</p>
+    <div class="woorden"><span class="modelkop">Belangrijke woorden</span><ul>${a.woorden.map(([n, r]) => `<li><b dir="auto">${esc(n)}</b> = <span dir="auto">${esc(r)}</span></li>`).join("")}</ul></div>
   </div>`;
 }
